@@ -1,0 +1,37 @@
+# Changelog
+
+## 0.6 (2026-12-01)
+
+- MSK's default rotation 5 (Tim: sounded better than 7).
+
+## 0.5 (2026-12-01)
+
+- New defaults (Tim): pattern 0000 (a clean delay), rotations 0, 3, 11 and 7, TIME 1/16, FEEDBACK 50 %, CLOCK 44k, MIX 50 %.
+- MANUAL.md drafted.
+
+## 0.4 (2026-12-01)
+
+- TIME's synced values without the dotted ones: 1/64, 1/32T, 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4T, 1/4, 1/2T, 1/2.
+- The nibbles' text follows an LFO, as the dots do.
+
+## 0.3 (2026-12-01)
+
+- The pages swapped (Tim): the pattern's nibbles on the knobs, so an LFO can play them; TIME, FEEDBACK, CLOCK and MIX on Shift (FEEDBACK and MIX in 5 % steps, CLOCK in 32).
+- Orange moves one value a detent, as the stepped knobs.
+- The dots show the pattern playing, an LFO's moves included.
+- Less CPU: the slots worked out once a block, not every sample.
+
+## 0.2 (2026-12-01)
+
+- The Operators Page as four slots: each knob picks OFF, AND, OR, XOR or MSK (an operator can run twice), Shift + turn its rotation. Rotations dim until Shift.
+- Rows in their knob's colour with a label naming the operator; the grid moved left. OUT in pure white.
+- Shift + turn read by Bitsy itself; words 5..7 hold the pattern and slots (sounds saved with 0.1 read differently).
+- The freeze now catches any slot mix that pins every bit.
+
+## 0.1 (2026-12-01)
+
+- First build: the delay, the four operators, the pattern on Shift, the Operators Page on orange's push, the Shift latch, the dots and the OUT row.
+
+## 0.0 (2026-12-01)
+
+- Started: concept and screen mockup (layout B) approved; nothing built yet.

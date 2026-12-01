@@ -1,0 +1,116 @@
+/* Bitsy's page.css (from Heaven's Gates' page.css) on top of hundekraft's style.css and manual.css: landscape A4, one section to a page,
+   text on the left and the knobs and screens on the right (Tim). */
+header .wordmark{font-size:22px}
+.manual-grid.single{display:block}
+.manual-grid.single .manual-body{max-width:1100px}
+.manual-body h3.engine{margin-top:8px}
+.manual-body .eyebrow{margin:0 0 6px}
+.manual-body h4{font-size:21px;font-weight:600;margin:30px 0 12px}
+.manual-body p{margin:0 0 10px}
+.manual-body p:has(.okey),.manual-body li:has(.okey),.screen figcaption:has(.okey),.qs-steps p:has(.okey){line-height:1.9!important}
+.manual-body .okey-text{height:2.1em;min-width:2.1em}
+.lede{font-size:15px}
+ul.tight{margin:0 0 12px;padding-left:18px}
+ul.tight li{margin:0 0 3px}
+.none{color:#b9bbb2}
+/* the sheets: two columns */
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:0 34px;align-items:start}
+.screen{margin:4px 0 16px}
+.screen>img{max-width:100%;height:auto}
+.screen figcaption{max-width:100%}
+.cols .enccards{grid-template-columns:1fr;gap:0;margin:0;padding-top:4px}
+.cols .enccard{padding:9px 0;border-bottom:1px solid var(--line)}
+.cols .enccard p{margin:2px 0 0!important}
+.enccard .shift{margin-top:4px!important;color:var(--ink)}
+.enccard .shift b,.enccard .push b{font-size:14px}
+.figsl .l .screen>img,.figsl .l .screen figcaption{max-width:400px}
+.figs3 .r .screen{margin:0 0 10px}
+.figs3 .r .screen>img,.figs3 .r .screen figcaption{max-width:300px}
+.manual-body table{margin:2px 0 14px}
+.manual-body td{padding:6px 10px 6px 0}
+table.encs td:first-child,table.holds td:first-child{width:76px}
+table.steps-map td{white-space:nowrap}
+/* the quick start */
+.hg-quick h4{margin-top:10px}
+.manual-body .hg-quick ol.qs-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px;padding:0}
+.hg-quick .qs-steps li{padding:10px 12px 11px;margin:0}
+.hg-quick .qs-steps li::before{display:inline;font-size:17px;letter-spacing:0;margin:0 7px 0 0}
+.hg-quick .qs-steps li>b{display:inline;font-size:14.5px;margin:0}
+.hg-quick .qs-steps b.in{display:inline;font-size:inherit;margin:0}
+.hg-quick .qs-steps p{margin-top:4px!important;line-height:1.5!important}
+.hg-quick{display:flex;flex-direction:column}
+.hg-quick .maps{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:start}
+.glance{margin:12px 0 0}
+.glance h5{font-size:14px;font-weight:600;margin:0 0 4px;text-transform:none;letter-spacing:0}
+.glance table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0}
+.glance col.g0{width:21.5%}
+.glance th,.glance td{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid #d9dbd2;vertical-align:middle}
+.glance tbody th{font-weight:600;white-space:nowrap}
+/* the patterns */
+.manual-body table.pats td:nth-child(3){color:var(--muted)}
+.patintro{max-width:900px}
+.patcols{column-count:2;column-gap:34px}
+.pgroup{break-inside:avoid;margin:0 0 14px}
+.pgroup h5{font-size:15px;font-weight:600;margin:0 0 4px;text-transform:none;letter-spacing:0}
+table.pats{table-layout:fixed;margin:0}
+table.pats col.c1{width:16%}
+table.pats col.c2{width:35%}
+table.pats col.c3{width:49%}
+table.pats td{padding:3px 8px 3px 0;font-size:12px}
+.steps{display:inline-flex;align-items:center;gap:1px;vertical-align:-2px;white-space:nowrap}
+.steps i{display:block;width:8px;height:12px;background:#d9dbd2;border-radius:1px}
+.steps i.on{background:#698eff}
+.steps b{display:block;width:4px}
+.steps.long{gap:1px}
+.steps.long i{width:5px}
+.steps.long b{width:3px}
+ul.good li{margin:0 0 6px;max-width:900px}
+.about{break-inside:avoid;margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--ink);font-size:12.5px;color:var(--muted)}
+.about p{margin:0 0 8px}
+.about b{color:var(--ink)}
+.note p span.enc{font:inherit;font-weight:600;letter-spacing:0;text-transform:none;color:inherit}
+footer{flex-wrap:wrap}
+@media screen and (max-width:900px){.cols,.hg-quick{grid-template-columns:1fr}.manual-body .hg-quick ol.qs-steps{grid-template-columns:1fr}.patcols{column-count:1}}
+@page{size:A4 landscape;margin:11mm 13mm 12mm}
+@media print{
+  :root,html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,footer{margin:0}
+  main{padding:0}
+  .manual-grid{border-top:0;padding-top:0}
+  .manual-grid.single .manual-body{max-width:none}
+  .manual-body{font-size:13px;line-height:1.5;padding-bottom:0}
+  .manual-body h3.engine{font-size:34px;margin-top:2px}
+  .lede{font-size:14px}
+  .hg-quick{break-after:page;height:150mm}
+  .hg-quick h4{margin:2px 0 0}
+  .hg-quick .qs-steps li,.hg-quick .qs-steps p{font-size:12px!important}
+  .glance th,.glance td{font-size:11px}
+  .glance td{letter-spacing:-.1px}
+  .sheet{break-before:page}
+  .sheet.flow{break-before:auto}
+  .sheet h4{margin:0 0 12px}
+  .sheet.flow h4{margin-top:22px}
+  .enccard p{font-size:12.5px}
+  .manual-body table{font-size:12.5px}
+  figure,.enccard,tr,.pgroup,.about{break-inside:avoid}
+  h4,h5{break-after:avoid}
+}
+/* Bitsy: the "What is this?" demo, 16 bits as dots with a gap every 4 (the screen's rows), in the encoders' colours */
+.demo h5{margin:0 0 6px;font-size:13px;letter-spacing:.02em}
+table.bitdemo{border-collapse:collapse;width:100%;margin:0 0 12px}
+table.bitdemo th{text-align:left;font-size:12px;padding:4px 10px 4px 0;white-space:nowrap;width:1%}
+table.bitdemo td{padding:4px 8px 4px 0;font-size:12px;vertical-align:middle}
+table.bitdemo td:first-child{width:1%;white-space:nowrap}
+.bits{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;white-space:nowrap}
+.bits i{display:block;width:8px;height:8px;border-radius:50%;background:#d9dbd2}
+.bits i.on{background:#1d1d1b}
+.bits b{display:block;width:5px}
+.bits.pat i.on{background:#6a6a72}
+.bits.b i.on{background:#4f72e8}
+.bits.g i.on{background:#00b873}
+.bits.w i.on{background:#8d8d98}
+@media print{
+  .sheet.first{break-before:auto}              /* Bitsy: "What is this?" opens page 1, under the title */
+  .hg-quick{break-before:page}                 /* the quick start a page of its own, after the two "what" pages */
+}
+.diagram svg.circuit{display:block;width:100%;height:auto;background:#f4f4ef;border-radius:6px;padding:14px 10px 6px;box-sizing:border-box}

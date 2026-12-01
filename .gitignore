@@ -1,0 +1,12 @@
+# built files: they go on the Releases page, not in the repo; only the latest bitsy.knl sits at the root (for co-op)
+build/
+manual/*.pdf
+test/preview
+test/dsp_test
+test/fx_test
+test/*.dSYM/
+test/*.png
+# the OP-1 firmware's font is never copied here (the renderers read it from your own firmware)
+opfont.svg
+.DS_Store
+__pycache__/
