@@ -17,6 +17,10 @@
 
 bs_fx bs_st;
 static bs_state dl[3];
+/* the slots and Shift values of words 5..7, decoded only when they change: the decode is 14 libgcc divisions (about
+ * 190 cycles each on the Blackfin, a 32-step loop), most of render's own time (exact: the same function, kept) */
+typedef struct { int16_t w5, w6, w7; uint8_t ok, time; uint8_t op[4], rot[4]; int32_t fb, mix; uint32_t clk; } bs_dec;
+static bs_dec dec[3];
 
 static void fx_init(int pos)
 {
@@ -26,23 +30,33 @@ static void fx_init(int pos)
     uint32_t n = 1u << 18;
     if (buf && size >= 2 * n) bs_init(&dl[pos], buf, n);
     else bs_init(&dl[pos], (int16_t *)op1_fx_scratch(pos), 1u << 16);   /* 128 KB of 172 KB */
+    dec[pos].ok = 0;
 }
 
-static void decode(bs_params *pp, const int32_t *q, const int16_t *w, int32_t beat)
+
+static void decode(bs_params *pp, const int32_t *q, const int16_t *w, int32_t beat, bs_dec *d)
 {
-    bs_shift v;
-    bs_words_of(&pp->ops, &v, w);
+    if (!d->ok || w[5] != d->w5 || w[6] != d->w6 || w[7] != d->w7) {
+        bs_shift v;
+        bs_ops o;
+        bs_words_of(&o, &v, w);
+        for (int k = 0; k < 4; k++) { d->op[k] = o.op[k]; d->rot[k] = o.rot[k]; }
+        d->time = v.time;
+        d->fb = (int32_t)v.fb * 31130 / (BS_NPCT - 1);  /* up to 95 % (100 % on the screen): it rings, never runs away */
+        d->clk = bs_clk_tab[v.clk];
+        d->mix = (int32_t)v.mix * 32767 / (BS_NPCT - 1);
+        d->w5 = w[5]; d->w6 = w[6]; d->w7 = w[7]; d->ok = 1;
+    }
+    for (int k = 0; k < 4; k++) { pp->ops.op[k] = d->op[k]; pp->ops.rot[k] = d->rot[k]; }
     pp->ops.pat = bs_pattern_q(q);
-    const int t = v.time;
+    const int t = d->time;
     pp->len = t < BS_NSYNC ? (uint32_t)((beat * (int32_t)bs_time_val[t]) >> 12) : bs_time_val[t];
-    pp->fb = (int32_t)v.fb * 31130 / (BS_NPCT - 1);     /* up to 95 % (100 % on the screen): it rings, never runs away */
-    pp->clk = bs_clk_tab[v.clk];
-    pp->mix = (int32_t)v.mix * 32767 / (BS_NPCT - 1);
+    pp->fb = d->fb; pp->clk = d->clk; pp->mix = d->mix;
 }
 
 static void render(int pos, int16_t *buf, const int16_t *p)
 {
-    pos %= 3;
+    if (pos >= 3) pos -= 3;                              /* pos %= 3 without a libgcc call (kennel passes 0..2) */
     const uint32_t b = bs_st.blocks[pos];
     const int16_t *k = p;
     int16_t fw[8];
@@ -68,7 +82,7 @@ static void render(int pos, int16_t *buf, const int16_t *p)
     op1_beat_clock(&bt);
     const int32_t beat = bt.len > 0 ? bt.len >> 14 : 22050;   /* 44.1 kHz samples a beat (120 BPM without a clock) */
     bs_params pp;
-    decode(&pp, q, k, beat);
+    decode(&pp, q, k, beat, &dec[pos]);
     bs_render(&dl[pos], &pp, buf, OP1_FX_BLOCK);
     bs_st.c[pos] = dl[pos].c; bs_st.a[pos] = dl[pos].a; bs_st.frozen[pos] = dl[pos].frozen;
     bs_st.pat[pos] = pp.ops.pat;

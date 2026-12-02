@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7 (2026-12-02)
+
+- Faster: the delay's sample loop at the defaults went from about 155 instructions a sample to 48, and render's divisions from 15 a block to 4. The sound is bit-for-bit the same as 0.6.
+- The manual has a worked example of how one pattern reaches every row, and seven recipes: Backwards, Backwards in slices, Beats in reverse order, Rolls, Skip ahead, Tempo crush and One nibble, two rows.
+
 ## 0.6 (2026-12-01)
 
 - MSK's default rotation 5 (Tim: sounded better than 7).

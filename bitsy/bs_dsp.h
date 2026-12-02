@@ -40,6 +40,7 @@ typedef struct {
     int16_t wet;                         /* the delay's output, held between CLOCK's ticks */
     uint8_t frozen;
     uint16_t c, a;                       /* the last tick's counter and read address (the screen's OUT row) */
+    uint32_t inc_L, inc;                 /* the counter's step, 2^32 / L, and the L it is for (divided only when L moves) */
 } bs_state;
 typedef struct {
     uint32_t len;                        /* TIME as a delay length, 44.1 kHz samples */

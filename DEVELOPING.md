@@ -2,7 +2,7 @@
 
 An effect for hundekraft on the original OP-1 (R246). Plugin id `bitsy`, file `bitsy.knl`. The user manual is [MANUAL.md](MANUAL.md); its page and PDF are built in `manual/`. The latest build is committed at the repository's root as `bitsy.knl`, replaced with each release.
 
-Status: **0.6**, 2026-12-01. The host tests pass. On the OP-1: 0.1 "so far, so good" (Tim); 0.2 read 20 % CPU on the master effect; 0.3's nibble text didn't follow an LFO (fixed in 0.4); 0.5 tried (Tim: MSK at rotation 5 sounded better than 7, the 0.6 default).
+Status: **0.7**, 2026-12-02: 0.6 made faster, bit-exact (`test/speed_dsp.c`, `speed_fx.c`). The host tests pass. On the OP-1: 0.1 "so far, so good" (Tim); 0.2 read 20 % CPU on the master effect; 0.3's nibble text didn't follow an LFO (fixed in 0.4); 0.5 tried (Tim: MSK at rotation 5 sounded better than 7, the 0.6 default).
 
 ## Layout
 
@@ -27,6 +27,7 @@ Defaults: pattern 0000 0000 0000 0000; slots AND, OR, XOR, MSK at rotations 0, 3
 | `bitsy/bs_screen.c` | Header, dots, row, the Shift latch, hold and the Operators Page, `mem_sync` for the master's M1 / M2 |
 | `bitsy/bs_tables.h` | From `test/gen_tables.py`: TIME's values and names, CLOCK's rates |
 | `test/dsp_test.c`, `test/fx_test.c` | Host tests: the delay and operators (4,214 checks); the words, pages, latch and hold (37 checks) |
+| `test/speed_dsp.c`, `test/speed_fx.c` | Old against new for a speed change: checksums of the delay's output and of the whole render over a sweep of settings (build lines at their tops) |
 | `test/preview.c`, `test/bitsy_render.py` | The plugin's own screen code on the host, drawn in the OP-1 font |
 | `test/readme_banner.py`, `test/readme_gifs.py` | The README's banner and GIFs (`media/`) |
 | `test/mockup.py`, `test/mockup_slots.py` | The mockups the design was approved from |
@@ -43,7 +44,8 @@ Defaults: pattern 0000 0000 0000 0000; slots AND, OR, XOR, MSK at rotations 0, 3
 
 - Ring: 2^18 samples of `op1_fx_big` (else 2^16 of the FX scratch), written at CLOCK's rate, 12 bits a sample. TIME may use half of it, because the bent read reaches two TIMEs back: 2.97 s at full CLOCK.
 - The counter runs through each TIME as 16 bits; read = write - L + (addr - counter) x L / 65536. The high bits jump by halves, quarters, eighths of TIME (rhythm), the low bits by samples (grit).
-- The slots' constants (rotated patterns, masks) are worked out once a block.
+- The slots' constants (rotated patterns, masks) are worked out once a block. Each address bit is its counter bit kept, flipped or pinned, so the four slots fold into `a = (c & K) ^ X` (`K = addr(0) ^ addr(0xFFFF)`, `X = addr(0)`).
+- CPU (squeezed 2026-12-02, bit-exact): every product 16 x 16, the state in registers, a loop copy per case (freeze, full CLOCK, the ring filled), words 5..7 decoded only when they change. The sample loop at the defaults went from about 155 instructions and 17 taken branches to 48 and none; render's libgcc divisions from 15 a block to 4 (the SDK's `op1_fx_param_q15`).
 - Freeze: when every bit is pinned (`addr(0) == addr(0xFFFF)`, e.g. AND and OR at one rotation), recording stops and the last TIME loops.
 - No interpolation and no filters: CLOCK aliases on purpose.
 
