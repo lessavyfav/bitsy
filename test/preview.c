@@ -37,13 +37,20 @@ int main(int argc, char **argv)
     if (!strcmp(sc, "offs")) { o.op[1] = o.op[3] = BS_OFF; }
     if (!strcmp(sc, "free")) v.time = BS_NSYNC + 26;
     if (!strcmp(sc, "lofi")) v.clk = 9;
+    /* the README montage: CLOCK turned down a step every 2 frames (Shift held); Backwards, green turning up to 1111 */
+    if (!strcmp(sc, "crush")) { const int c = BS_NCLK - 1 - fr / 2; v.clk = (uint8_t)(c < 6 ? 6 : c); }
+    if (!strcmp(sc, "back")) {
+        const int g = fr / 3 > 15 ? 15 : fr / 3;
+        w[0] = w[2] = w[3] = 15 * 2048 + 1024; w[1] = (int16_t)(g * 2048 + 1024);
+        o.op[0] = o.op[1] = o.op[3] = BS_OFF; o.op[2] = BS_XOR;
+    }
     if (!strcmp(sc, "slots")) { static const uint8_t seq[6] = { BS_XOR, BS_OR, BS_AND, BS_OFF, BS_MSK, BS_XOR }; o.op[2] = seq[(fr / 6) % 6]; o.rot[2] = (uint8_t)(3 + 2 * ((fr / 6) % 6)); }
     bs_put(w, &o, &v);
     host_fx_pos = 0;
     FX_bitsy.init(0);
     SCREEN_bitsy.init(0);
     int at = 300;
-    if (!strcmp(sc, "anim") || !strcmp(sc, "slots")) at = 200 + fr * 5;   /* OUT moves on */
+    if (!strcmp(sc, "anim") || !strcmp(sc, "slots") || !strcmp(sc, "crush") || !strcmp(sc, "back")) at = 200 + fr * 5;   /* OUT moves on */
     for (int b = 0; b < at; b++) {
         int16_t buf[64];
         for (int i = 0; i < 64; i++) { int n = b * 64 + i; buf[i] = (int16_t)(((n * 37) % 400 - 200) * 40 * (1 + (n % 11025 < 3000))); }
@@ -59,7 +66,7 @@ int main(int argc, char **argv)
         if (b % 16 == 0) {
             if (!strcmp(sc, "latched") && b == 64) host_shift_held = 1;
             if (!strcmp(sc, "latched") && b == 112) host_shift_held = 0;
-            if ((!strcmp(sc, "shift") || !strcmp(sc, "ops-shift") || !strcmp(sc, "r-two") || !strcmp(sc, "free") || !strcmp(sc, "lofi")) && b > at - 100) host_shift_held = 1;
+            if ((!strcmp(sc, "shift") || !strcmp(sc, "ops-shift") || !strcmp(sc, "r-two") || !strcmp(sc, "free") || !strcmp(sc, "lofi") || !strcmp(sc, "crush")) && b > at - 100) host_shift_held = 1;
             if ((!strcmp(sc, "ops") || !strcmp(sc, "slots") || !strcmp(sc, "ops-shift") || !strcmp(sc, "twice") || !strcmp(sc, "offs") || !strcmp(sc, "freeze") || !strcmp(sc, "clean") || !strcmp(sc, "r-back") || !strcmp(sc, "r-two")) && b == 32) op1_fx_page[0][3] = 1;
             SCREEN_bitsy.update(0, 16);
         }

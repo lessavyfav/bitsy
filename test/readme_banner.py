@@ -10,7 +10,7 @@ def font(i, s): return ImageFont.truetype(HN, s, index=i)
 W, H, R, SW = 1600, 520, 34, 760
 GLOW = (0x69, 0x8E, 0xFF)
 
-def card(title, tagline):
+def card(title, tagline, dots=True):
     """the card without its screen, and where the screen goes"""
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     bg = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(bg)
@@ -30,9 +30,9 @@ def card(title, tagline):
     d.text((x0, 128), title, font=font(1, size), fill=(255, 255, 255, 255))
     ty = 128 + size + 26; lines = tagline.split('|')       # | breaks the line where it reads best
     for i, l in enumerate(lines): d.text((x0, ty + i * 40), l, font=font(7, 30), fill=(200, 200, 210, 255))
-    dy = ty + len(lines) * 40 + 34
+    dy = ty + len(lines) * 40 + 34; card.dots_y = dy        # the montage draws its own dots there
     for i, c in enumerate([(0x69, 0x8E, 0xFF), (0x00, 0xED, 0x95), (0xE8, 0xE8, 0xEE), (0xFF, 0x5B, 0x37)]):
-        cx = x0 + 14 + i * 46; d.ellipse([cx - 14, dy - 14, cx + 14, dy + 14], fill=c + (255,))
+        if dots: cx = x0 + 14 + i * 46; d.ellipse([cx - 14, dy - 14, cx + 14, dy + 14], fill=c + (255,))
     return out, (sx, sy, SW, sh)
 
 def place(base, box, screen):

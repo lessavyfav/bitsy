@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/banner.gif" alt="Bitsy, a lo-fi delay for the OP-1 with its read head wired through logic gates: its Main Page, two LFOs playing the pattern's bits, the rows of dots and the white OUT row following" width="100%">
+  <img src="media/banner.gif" alt="Bitsy, a lo-fi delay for the OP-1 with its read head wired through logic gates, in four clips: set the bits (two LFOs playing the pattern), pick the operators (XOR, OR, AND, OFF, MSK), crush the clock (44K down to 1.8K) and play it backwards (green at 1111 with XOR alone)" width="100%">
 </p>
 
 <p align="center">
