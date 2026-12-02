@@ -15,7 +15,7 @@ Status: **0.7**, 2026-12-02: 0.6 made faster, bit-exact (`test/speed_dsp.c`, `sp
 
 The Operators Page: four slots, one a knob, applied blue first. A turn picks OFF, AND, OR, XOR or MSK (the same order on every knob, no wrap); Shift + turn rotates the slot's copy of the pattern (0..15, MSK 0..7 in pairs, round). The pattern is on page 1 so an LFO can play it (Tim, 0.3: an LFO modulates only page-1 knobs).
 
-Defaults: pattern 0000 0000 0000 0000; slots AND, OR, XOR, MSK at rotations 0, 3, 11, 5; TIME 1/16, FEEDBACK 50 %, CLOCK 44.1 kHz, MIX 50 %. With the pattern at 0000 MSK's mask is closed, so it starts as a clean delay.
+Defaults: pattern 0000 0000 0000 0000; slots AND, OR, XOR, MSK at rotations 0, 3, 11, 5; TIME 1/16, FEEDBACK 50 %, CLOCK 44.1 kHz, MIX 100 % (0.7, Tim: easier to hear what the bits do). With the pattern at 0000 MSK's mask is closed, so it starts as a clean delay.
 
 ## Files
 

@@ -110,7 +110,7 @@ def quick():
         (SHIFT + ' + turn', ('ROT 1', 'ROT 2', 'ROT 3', 'ROT 4')),
         ('Push', ('', '', '', 'Main Page'))])
     cards = [
-        ('Load it', f'{SHIFT} + {T3}, pick <b class="in">bitsy</b> as the effect on a synth or the drums, or on the master, and play. It starts as a clean 1/16 delay: the pattern is 0000 0000 0000 0000, so nothing gets bent.'),
+        ('Load it', f'{SHIFT} + {T3}, pick <b class="in">bitsy</b> as the effect on a synth or the drums, or on the master, and play. It starts as a clean 1/16 delay: the pattern is 0000 0000 0000 0000, so nothing gets bent. MIX starts at 100 %, so you hear only the echoes.'),
         ('Set the bits', f'Turn the four knobs. Each sets 4 bits of the pattern, shown as 1s and 0s and as rows of dots. Turn {B} for big rhythmic jumps, {O} for grit.'),
         ('Set the delay', f'Hold {SHIFT}, or tap it to keep it on, for TIME, FEEDBACK, CLOCK and MIX (see <em>The delay</em>).'),
         ('Change the operators', f'Push {O} for the Operators Page. Each knob picks what its row does: OFF, AND, OR, XOR or MSK. Hold {SHIFT} there to rotate them (see <em>The Operators Page</em>).'),
@@ -162,9 +162,9 @@ def page():
 <ul class="tight"><li><b>TIME</b> is the delay time. All the way left is 1/64, the shortest synced value; turning right goes through 1/32T, 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4T, 1/4, 1/2T and 1/2. They follow the OP-1's tempo. Past 1/2 come free times, shown in Hz, from 0.5 Hz (a 2-second delay) up to 1 kHz (1 ms). Up there the delay turns into a pitched buzz.</li>
 <li><b>FEEDBACK</b> sends the echoes back in, 0 to 100 % in 5 % steps. At 100 % they ring a long time without running away. The bent read goes round the loop too, so the jumps pile up on each pass.</li>
 <li><b>CLOCK</b> is the delay's sample rate, from 44K down to 500 Hz in 32 steps. Lower rates alias and get grainy, like a sampler run slow. TIME stays the same length at any clock.</li>
-<li><b>MIX</b> is the echoes against the dry sound, 0 to 100 % in 5 % steps.</li></ul>
+<li><b>MIX</b> is the echoes against the dry sound, 0 to 100 % in 5 % steps. It starts at 100 %: only the echoes, so you hear exactly what the bits do. Turn it down to bring the dry sound back.</li></ul>
 <p>Everything Bitsy records is cut to 12 bits on the way in.</p>""",
-        fig('bitsy-shift.png', 'Shift held: TIME 1/16, FEEDBACK 50 %, CLOCK 44K, MIX 50 %.', 'Shift held: the delay as it loads.')
+        fig('bitsy-shift.png', 'Shift held: TIME 1/16, FEEDBACK 50 %, CLOCK 44K, MIX 100 %.', 'Shift held: the delay as it loads.')
         + fig('bitsy-free.png', 'Shift held with TIME past 1/2: 34 HZ.', 'A free TIME: 34 Hz.')
         + fig('bitsy-lofi.png', 'Shift held with CLOCK at 1.8K.', 'CLOCK turned down to 1.8K.'), 'delay', 'figs3')
     opsp = sheet('The Operators Page', f"""

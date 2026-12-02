@@ -17,7 +17,7 @@ The left bits count slowly and the right bits fast. Bending a left bit moves the
 
 ## Quick start
 
-1. **Load it.** Shift + T3, pick **BITSY** as the effect on a synth or the drums, or on the master, and play. It starts as a clean 1/16 delay: the pattern is 0000 0000 0000 0000, so nothing gets bent.
+1. **Load it.** Shift + T3, pick **BITSY** as the effect on a synth or the drums, or on the master, and play. It starts as a clean 1/16 delay: the pattern is 0000 0000 0000 0000, so nothing gets bent. MIX starts at 100 %, so you hear only the echoes.
 2. **Set the bits.** Turn the four knobs. Each sets 4 bits of the pattern, shown as 1s and 0s and as rows of dots. Turn blue for big rhythmic jumps, orange for grit.
 3. **Set the delay.** Hold Shift, or tap it to keep it on, for TIME, FEEDBACK, CLOCK and MIX (see *The delay*).
 4. **Change the operators.** Push orange for the Operators Page. Each knob picks what its row does: OFF, AND, OR, XOR or MSK. Hold Shift there to rotate them (see *The Operators Page*).
@@ -75,7 +75,7 @@ Hold or tap Shift on the Main Page.
 - **TIME** is the delay time. All the way left is 1/64, the shortest synced value; turning right goes through 1/32T, 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4T, 1/4, 1/2T and 1/2. They follow the OP-1's tempo. Past 1/2 come free times, shown in Hz, from 0.5 Hz (a 2-second delay) up to 1 kHz (1 ms). Up there the delay turns into a pitched buzz.
 - **FEEDBACK** sends the echoes back in, 0 to 100 % in 5 % steps. At 100 % they ring a long time without running away. The bent read goes round the loop too, so the jumps pile up on each pass.
 - **CLOCK** is the delay's sample rate, from 44K down to 500 Hz in 32 steps. Lower rates alias and get grainy, like a sampler run slow. TIME stays the same length at any clock.
-- **MIX** is the echoes against the dry sound, 0 to 100 % in 5 % steps.
+- **MIX** is the echoes against the dry sound, 0 to 100 % in 5 % steps. It starts at 100 %: only the echoes, so you hear exactly what the bits do. Turn it down to bring the dry sound back.
 
 Everything Bitsy records is cut to 12 bits on the way in.
 

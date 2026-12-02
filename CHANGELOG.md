@@ -2,6 +2,7 @@
 
 ## 0.7 (2026-12-02)
 
+- MIX starts at 100 % (Tim): only the echoes, so it's easier to hear what the bits do.
 - Faster: the delay's sample loop at the defaults went from about 155 instructions a sample to 48, and render's divisions from 15 a block to 4. The sound is bit-for-bit the same as 0.6.
 - The manual has a worked example of how one pattern reaches every row, and seven recipes: Backwards, Backwards in slices, Beats in reverse order, Rolls, Skip ahead, Tempo crush and One nibble, two rows.
 

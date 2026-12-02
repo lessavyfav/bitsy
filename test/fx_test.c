@@ -17,7 +17,7 @@ static int fails, checks;
 #define CHECK(c, ...) do { checks++; if (!(c)) { fails++; printf("FAIL line %d: ", __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
 
 static int16_t *W = host_words[0];
-static const int16_t REAL[8] = { 1024, 1024, 1024, 1024, 0, 11944, 28443, 13608 };   /* plugin.json (0.6) */
+static const int16_t REAL[8] = { 1024, 1024, 1024, 1024, 0, 11944, 28443, 25998 };   /* plugin.json (0.7: MIX 100 %) */
 /* the tests below start from 0.4's defaults (a pattern with bits in it): 1011 0010 0110 1001, AND OR XOR MSK at
  * 0 4 3 2, 1/8, 40 %, full CLOCK, 50 % */
 static const int16_t DEF[8] = { 23552, 5120, 13312, 19456, 0, 30448, 7927, 13605 };
@@ -52,7 +52,7 @@ int main(void)
     CHECK(pat_now() == 0, "0.5 default pattern 0000 0000 0000 0000 (%04x)", pat_now());
     CHECK(o.op[0] == BS_AND && o.op[1] == BS_OR && o.op[2] == BS_XOR && o.op[3] == BS_MSK, "0.5: each knob its own operator");
     CHECK(o.rot[0] == 0 && o.rot[1] == 3 && o.rot[2] == 11 && o.rot[3] == 5, "0.6 rotations 0 3 11 5 (Tim)");
-    CHECK(v.time == 4 && !strcmp(bs_time_name[v.time], "1/16") && v.fb == 10 && v.clk == BS_NCLK - 1 && v.mix == 10, "0.5: 1/16, 50 %%, 44k, 50 %%");
+    CHECK(v.time == 4 && !strcmp(bs_time_name[v.time], "1/16") && v.fb == 10 && v.clk == BS_NCLK - 1 && v.mix == BS_NPCT - 1, "0.7: 1/16, 50 %%, 44k, MIX 100 %% (Tim)");
     {   o.pat = 0; for (unsigned c = 0; c < 65536; c += 97) if (bs_addr((uint16_t)c, &o) != c) { CHECK(0, "the default is a clean delay"); break; } }
     defaults(); frame();
     o = ops_now(); v = sv_now();

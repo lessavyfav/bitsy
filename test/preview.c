@@ -17,7 +17,7 @@ int main(int argc, char **argv)
     const char *sc = argc > 1 ? argv[1] : "main";
     const int fr = argc > 2 ? atoi(argv[2]) : 0;          /* anim / slots: the frame (the README GIFs) */
     int16_t *w = host_words[0];
-    const int16_t d[8] = { 1024, 1024, 1024, 1024, 0, 11944, 28443, 13608 };   /* plugin.json (0.6): pattern 0000 */
+    const int16_t d[8] = { 1024, 1024, 1024, 1024, 0, 11944, 28443, 25998 };   /* plugin.json (0.7): pattern 0000, MIX 100 % */
     for (int i = 0; i < 8; i++) w[i] = d[i];
     if (strcmp(sc, "default")) { w[0] = 23552; w[1] = 5120; w[2] = 13312; w[3] = 19456; }   /* 1011 0010 0110 1001 */
     /* the manual's recipes (r-...): the pattern as nibbles 0..15, then the slots */

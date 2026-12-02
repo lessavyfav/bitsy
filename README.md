@@ -42,7 +42,7 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="manual/img/bitsy-shift.png" alt="Shift held: TIME 1/16, FEEDBACK 50 %, CLOCK 44K, MIX 50 %">
+      <img src="manual/img/bitsy-shift.png" alt="Shift held: TIME 1/16, FEEDBACK 50 %, CLOCK 44K, MIX 100 %">
       <p><b>Set the delay.</b> Hold Shift for TIME (1/64 to 1/2 synced, or 0.5 Hz to 1 kHz free), FEEDBACK, CLOCK down to 500 Hz for aliasing, and MIX.</p>
     </td>
     <td width="50%" valign="top">
@@ -56,7 +56,7 @@
 
 1. Download [`bitsy.knl`](https://github.com/lessavyfav/bitsy/releases/latest/download/bitsy.knl) (the latest build is also in this repo: [`bitsy.knl`](bitsy.knl)).
 2. In the [hundekraft workshop](https://hundekraft.github.io/op1-workshop/), add it under **Your plugins**, press **Review changes** and send it to the OP-1. Then press **T1** on the OP-1.
-3. On a synth or drum sound, press Shift + **T3** and pick **BITSY**, or pick it as the master effect. It starts as a clean 1/16 delay: turn a knob to bend it.
+3. On a synth or drum sound, press Shift + **T3** and pick **BITSY**, or pick it as the master effect. It starts as a clean 1/16 delay, MIX at 100 % so you hear only the echoes: turn a knob to bend it.
 
 It needs an original OP-1 running hundekraft 3.3.1 or newer.
 
