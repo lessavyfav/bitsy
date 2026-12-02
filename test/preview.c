@@ -20,7 +20,17 @@ int main(int argc, char **argv)
     const int16_t d[8] = { 1024, 1024, 1024, 1024, 0, 11944, 28443, 13608 };   /* plugin.json (0.6): pattern 0000 */
     for (int i = 0; i < 8; i++) w[i] = d[i];
     if (strcmp(sc, "default")) { w[0] = 23552; w[1] = 5120; w[2] = 13312; w[3] = 19456; }   /* 1011 0010 0110 1001 */
+    /* the manual's recipes (r-...): the pattern as nibbles 0..15, then the slots */
+    static const struct { const char *n; uint8_t nib[4], op[4], rot[4]; } R[] = {
+        { "r-example", { 0, 1, 0, 0 }, { BS_AND, BS_OR, BS_XOR, BS_MSK }, { 0, 3, 11, 5 } },
+        { "r-back", { 15, 15, 15, 15 }, { BS_OFF, BS_OFF, BS_XOR, BS_OFF }, { 0, 3, 11, 5 } },
+        { "r-roll", { 3, 15, 15, 15 }, { BS_AND, BS_OFF, BS_OFF, BS_OFF }, { 0, 3, 11, 5 } },
+        { "r-two", { 12, 0, 0, 0 }, { BS_OFF, BS_XOR, BS_XOR, BS_OFF }, { 0, 4, 0, 5 } } };
+    int rec = -1;
+    for (int i = 0; i < 4; i++) if (!strcmp(sc, R[i].n)) rec = i;
+    if (rec >= 0) for (int k = 0; k < 4; k++) w[k] = (int16_t)(R[rec].nib[k] * 2048 + 1024);
     bs_ops o; bs_shift v; bs_words_of(&o, &v, w);       /* the default: AND OR XOR MSK at 0 4 3 2 */
+    if (rec >= 0) for (int k = 0; k < 4; k++) { o.op[k] = R[rec].op[k]; o.rot[k] = R[rec].rot[k]; }
     if (!strcmp(sc, "clean")) for (int k = 0; k < 4; k++) o.op[k] = BS_OFF;
     if (!strcmp(sc, "freeze")) { o.op[2] = o.op[3] = BS_OFF; o.rot[0] = o.rot[1] = 5; }
     if (!strcmp(sc, "twice")) { o.op[2] = BS_OR; o.rot[2] = 9; }
@@ -49,8 +59,8 @@ int main(int argc, char **argv)
         if (b % 16 == 0) {
             if (!strcmp(sc, "latched") && b == 64) host_shift_held = 1;
             if (!strcmp(sc, "latched") && b == 112) host_shift_held = 0;
-            if ((!strcmp(sc, "shift") || !strcmp(sc, "ops-shift") || !strcmp(sc, "free") || !strcmp(sc, "lofi")) && b > at - 100) host_shift_held = 1;
-            if ((!strcmp(sc, "ops") || !strcmp(sc, "slots") || !strcmp(sc, "ops-shift") || !strcmp(sc, "twice") || !strcmp(sc, "offs") || !strcmp(sc, "freeze") || !strcmp(sc, "clean")) && b == 32) op1_fx_page[0][3] = 1;
+            if ((!strcmp(sc, "shift") || !strcmp(sc, "ops-shift") || !strcmp(sc, "r-two") || !strcmp(sc, "free") || !strcmp(sc, "lofi")) && b > at - 100) host_shift_held = 1;
+            if ((!strcmp(sc, "ops") || !strcmp(sc, "slots") || !strcmp(sc, "ops-shift") || !strcmp(sc, "twice") || !strcmp(sc, "offs") || !strcmp(sc, "freeze") || !strcmp(sc, "clean") || !strcmp(sc, "r-back") || !strcmp(sc, "r-two")) && b == 32) op1_fx_page[0][3] = 1;
             SCREEN_bitsy.update(0, 16);
         }
     }

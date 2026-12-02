@@ -66,6 +66,8 @@ The dots show the bits. Each row has 16, left bit first, with a small gap every 
 
 All the rows come from the one pattern. Turn one knob and every row changes: the same bits, rotated to a different place in each.
 
+**An example.** Load Bitsy and turn green one click, to 0001. That's one bit in the pattern, and each row shows it somewhere else: AND (ROT 0) has it in the middle, OR (ROT 3) three places to the right, XOR (ROT 11) near the left, and MSK (ROT 5) opens its leftmost pair. Now follow the counter through the slots. AND keeps only its one bit and clears the rest. OR and XOR touch bits far from the left. MSK lets through only its open pair, the two leftmost bits, which AND cleared. Those two bits count the quarters of the delay time, so the first quarter plays four times. One click, a four-step roll.
+
 ## The delay
 
 Hold or tap Shift on the Main Page.
@@ -106,6 +108,24 @@ ROT gives each slot its own view of the same pattern. A pattern with bits only o
 ## The freeze
 
 When the slots fix every bit, the read would stand on one spot, for example AND and OR at the same rotation with MSK off. Bitsy turns that into a freeze instead: it stops recording and loops the last delay time until a slot or the pattern changes.
+
+## Recipes
+
+Each starts from Bitsy as it loads: AND, OR, XOR and MSK at ROT 0, 3, 11 and 5. Set the slots on the Operators Page, then the bits on the Main Page. FEEDBACK at 0 makes each one easier to hear; turn it up after.
+
+**Backwards.** Turn blue, green and orange to OFF, so only white's XOR is left. Set all four nibbles to 1111. XOR flips every bit of the counter, so the delay reads each delay time from its end to its start. With every bit set, ROT makes no difference.
+
+**Backwards in slices.** From *Backwards*, Shift + turn white's ROT to 0. Now turn blue down. At 0111 each half plays backwards, at 0011 each quarter, at 0001 each eighth, at 0000 each sixteenth, all in their usual order. Turn green to 0000 too and the slices are a 256th of the delay time: a grainy, backwards buzz.
+
+**Beats in reverse order.** White's XOR alone at ROT 0, as in *Backwards in slices*, with the pattern 1111 0000 0000 0000. The sixteenths come in reverse order, but each one plays forwards. Blue at 1000 swaps the two halves, 0100 swaps neighbouring quarters and 1100 plays the quarters last to first. Next to *Backwards in slices* this is the whole idea of the nibbles: the left bits set the order, the right bits the direction. Flip them all and you get *Backwards*.
+
+**Rolls.** Turn green, white and orange to OFF, leaving blue's AND at ROT 0. Set green, white and orange to 1111 and use blue as the roll. At 0111 the first half plays twice, at 0011 the first quarter four times, at 0001 the first eighth eight times, at 0000 the first sixteenth sixteen times. The values in between nest: 0101 plays sixteenths 1 2 1 2 5 6 5 6, twice. Point an LFO at blue and the rolls speed up and slow down in time.
+
+**Skip ahead.** The mirror of *Rolls*: only green's OR on, Shift + turned to ROT 0, the pattern 1000 0000 0000 0000. The second half plays twice. At 1100 the last quarter plays four times.
+
+**Tempo crush.** As in *Rolls*, only blue's AND, at ROT 0. Set blue and green to 1111, white and orange to 0000. The right bits are cleared, so the read holds each sample for a 256th of the delay time: at 1/16 and 120 BPM, about 2 kHz. Unlike CLOCK this follows TIME: a longer TIME crushes coarser. Orange alone at 0000 is subtler; try it with TIME at 1/2.
+
+**One nibble, two rows.** Set blue and orange to OFF, green to XOR at ROT 4 and white to XOR at ROT 0. Set the pattern to 1100 0000 0000 0000. White plays the quarters last to first. Green gets the same two bits four places lower, so inside each sixteenth its four short pieces play last to first too: a stuttering shuffle, and both follow blue. Shift + turn green's ROT to 8 for smaller pieces or 12 for grit. Back at 0 the two XORs cancel and the delay is clean: an easy bypass.
 
 ## Where this comes from
 

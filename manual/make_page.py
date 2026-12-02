@@ -147,14 +147,16 @@ def page():
         + card('w', 'Bits 01', 'The next 4.', 'CLOCK')
         + card('o', 'Bits 00', "The right 4 bits: grit.", 'MIX', 'Operators Page')
         + '</div>', 'main')
-    dots = sheet('The dots', """
+    dots = sheet('The dots', f"""
 <p>The dots show the bits. Each row has 16, left bit first, with a small gap every 4. A bright dot is a 1, a dim one a 0.</p>
 <ul class="tight"><li>The first four rows are the four slots, in their knob's colour: blue, green, white, orange. Each row is the pattern as that slot uses it, rotated by its own ROT. The label at the end names the slot's operator. A row that's OFF goes darker.</li>
 <li>An <b>MSK</b> row shows its mask, which lights in pairs.</li>
 <li><b>OUT</b>, in white, is where the delay is reading right now. High bits step slowly and low bits flicker.</li></ul>
-<p>All the rows come from the one pattern. Turn one knob and every row changes: the same bits, rotated to a different place in each.</p>""",
+<p>All the rows come from the one pattern. Turn one knob and every row changes: the same bits, rotated to a different place in each.</p>
+<p><b>An example.</b> Load Bitsy and turn {G} one click, to 0001. That's one bit in the pattern, and each row shows it somewhere else: AND (ROT 0) has it in the middle, OR (ROT 3) three places to the right, XOR (ROT 11) near the left, and MSK (ROT 5) opens its leftmost pair. Now follow the counter through the slots. AND keeps only its one bit and clears the rest. OR and XOR touch bits far from the left. MSK lets through only its open pair, the two leftmost bits, which AND cleared. Those two bits count the quarters of the delay time, so the first quarter plays four times. One click, a four-step roll.</p>""",
         fig('bitsy-main.png', 'A pattern of 1011 0010 0110 1001 seen through AND, OR, XOR and MSK at their own rotations.', 'One pattern, four rotations.')
-        + fig('bitsy-lfo.png', 'An LFO on blue and white: the nibbles read 1000 and 1011 and the rows follow.', 'An LFO on blue and white: the bits move with it.'), 'dots', 'figs2')
+        + fig('bitsy-r-example.png', 'Green at 0001 from the defaults: the one bit sits in a different place on each row; MSK opens its leftmost pair.', 'Green at 0001: one bit, four places.')
+        + fig('bitsy-lfo.png', 'An LFO on blue and white: the nibbles read 1000 and 1011 and the rows follow.', 'An LFO on blue and white: the bits move with it.'), 'dots', 'figs3')
     delay = sheet('The delay', f"""
 <p>Hold or tap {S} on the Main Page.</p>
 <ul class="tight"><li><b>TIME</b> is the delay time. All the way left is 1/64, the shortest synced value; turning right goes through 1/32T, 1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4T, 1/4, 1/2T and 1/2. They follow the OP-1's tempo. Past 1/2 come free times, shown in Hz, from 0.5 Hz (a 2-second delay) up to 1 kHz (1 ms). Up there the delay turns into a pitched buzz.</li>
@@ -189,6 +191,19 @@ def page():
 <p>When the slots fix every bit, the read would stand on one spot, for example AND and OR at the same rotation with MSK off. Bitsy turns that into a freeze instead: it stops recording and loops the last delay time until a slot or the pattern changes.</p>""",
         fig('bitsy-freeze.png', 'AND and OR at rotation 5, XOR and MSK OFF: OUT stands still.', 'AND and OR at one rotation: the freeze.')
         + fig('bitsy-clean.png', 'All four slots OFF: a clean delay.', 'All OFF: a clean delay.'), 'freeze', 'figs2')
+    recipes1 = sheet('Recipes', f"""
+<p>Each starts from Bitsy as it loads: AND, OR, XOR and MSK at ROT 0, 3, 11 and 5. Set the slots on the Operators Page, then the bits on the Main Page. FEEDBACK at 0 makes each one easier to hear; turn it up after.</p>
+<p><b>Backwards.</b> Turn {B}, {G} and {O} to OFF, so only {W}'s XOR is left. Set all four nibbles to 1111. XOR flips every bit of the counter, so the delay reads each delay time from its end to its start. With every bit set, ROT makes no difference.</p>
+<p><b>Backwards in slices.</b> From <em>Backwards</em>, {S} + turn {W}'s ROT to 0. Now turn {B} down. At 0111 each half plays backwards, at 0011 each quarter, at 0001 each eighth, at 0000 each sixteenth, all in their usual order. Turn {G} to 0000 too and the slices are a 256th of the delay time: a grainy, backwards buzz.</p>
+<p><b>Beats in reverse order.</b> {W}'s XOR alone at ROT 0, as in <em>Backwards in slices</em>, with the pattern 1111 0000 0000 0000. The sixteenths come in reverse order, but each one plays forwards. {B} at 1000 swaps the two halves, 0100 swaps neighbouring quarters and 1100 plays the quarters last to first. Next to <em>Backwards in slices</em> this is the whole idea of the nibbles: the left bits set the order, the right bits the direction. Flip them all and you get <em>Backwards</em>.</p>
+<p><b>Rolls.</b> Turn {G}, {W} and {O} to OFF, leaving {B}'s AND at ROT 0. Set {G}, {W} and {O} to 1111 and use {B} as the roll. At 0111 the first half plays twice, at 0011 the first quarter four times, at 0001 the first eighth eight times, at 0000 the first sixteenth sixteen times. The values in between nest: 0101 plays sixteenths 1 2 1 2 5 6 5 6, twice. Point an LFO at {B} and the rolls speed up and slow down in time.</p>""",
+        fig('bitsy-r-back.png', 'The Operators Page for Backwards: blue, green and orange OFF, white XOR.', '<em>Backwards</em>: white&#x27;s XOR alone, the pattern all 1s.')
+        + fig('bitsy-r-roll.png', 'Rolls: only AND on, blue at 0011, the other nibbles 1111.', '<em>Rolls</em>: blue at 0011, the first quarter four times.'), 'recipes', 'figs2')
+    recipes2 = sheet('More recipes', f"""
+<p><b>Skip ahead.</b> The mirror of <em>Rolls</em>: only {G}'s OR on, {S} + turned to ROT 0, the pattern 1000 0000 0000 0000. The second half plays twice. At 1100 the last quarter plays four times.</p>
+<p><b>Tempo crush.</b> As in <em>Rolls</em>, only {B}'s AND, at ROT 0. Set {B} and {G} to 1111, {W} and {O} to 0000. The right bits are cleared, so the read holds each sample for a 256th of the delay time: at 1/16 and 120 BPM, about 2 kHz. Unlike CLOCK this follows TIME: a longer TIME crushes coarser. Orange alone at 0000 is subtler; try it with TIME at 1/2.</p>
+<p><b>One nibble, two rows.</b> Set {B} and {O} to OFF, {G} to XOR at ROT 4 and {W} to XOR at ROT 0. Set the pattern to 1100 0000 0000 0000. White plays the quarters last to first. Green gets the same two bits four places lower, so inside each sixteenth its four short pieces play last to first too: a stuttering shuffle, and both follow {B}. {S} + turn {G}'s ROT to 8 for smaller pieces or 12 for grit. Back at 0 the two XORs cancel and the delay is clean: an easy bypass.</p>""",
+        fig('bitsy-r-two.png', 'One nibble, two rows: green XOR at ROT 4, white XOR at ROT 0, Shift held.', '<em>One nibble, two rows</em>: two XORs, four places apart.'), 'recipes2', 'figs2')
     what2 = sheet('Where this comes from', """
 <p><b>AND, OR and XOR</b> are the logic gates every digital circuit is built from. In the 1960s and 70s they came a few to a chip, wired into counters, address decoders and whole computers.</p>
 <p>A <b>shift register</b> is a row of these switches that passes its bits along one place on each clock tick. Fed back into itself, it made the hiss of the noise channels in the Atari, NES and Commodore 64.</p>
@@ -203,7 +218,7 @@ def page():
 <p class="tagline">A lo-fi delay with its read head wired through logic gates.</p>
 {what1}
 {quick()}
-{main_page}{dots}{delay}{opsp}{opers}{freeze}{what2}{good}
+{main_page}{dots}{delay}{opsp}{opers}{freeze}{recipes1}{recipes2}{what2}{good}
 """
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -218,7 +233,7 @@ def page():
 </body></html>
 """
 
-SCENES = ['default', 'main', 'lfo', 'shift', 'free', 'lofi', 'ops', 'ops-shift', 'twice', 'offs', 'freeze', 'clean']
+SCENES = ['default', 'main', 'lfo', 'shift', 'free', 'lofi', 'ops', 'ops-shift', 'twice', 'offs', 'freeze', 'clean', 'r-example', 'r-back', 'r-roll', 'r-two']
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--font'); ap.add_argument('--pdf', action='store_true'); ap.add_argument('--rev')
