@@ -2,7 +2,7 @@
 
 An effect for hundekraft on the original OP-1 (R246). Plugin id `bitsy`, file `bitsy.knl`. The user manual is [MANUAL.md](MANUAL.md); its page and PDF are built in `manual/`. The latest build is committed at the repository's root as `bitsy.knl`, replaced with each release.
 
-Status: **0.7**, 2026-12-02: 0.6 made faster, bit-exact (`test/speed_dsp.c`, `speed_fx.c`). The host tests pass. On the OP-1: 0.1 "so far, so good" (Tim); 0.2 read 20 % CPU on the master effect; 0.3's nibble text didn't follow an LFO (fixed in 0.4); 0.5 tried (Tim: MSK at rotation 5 sounded better than 7, the 0.6 default).
+Status: **0.8**, 2026-12-02: dim text at 65 % of bright (the cross-plugin rule; the dots keep the old ~40 % dims as `K_*`). 0.7: 0.6 made faster, bit-exact (`test/speed_dsp.c`, `speed_fx.c`). The host tests pass. On the OP-1: 0.1 "so far, so good" (Tim); 0.2 read 20 % CPU on the master effect; 0.3's nibble text didn't follow an LFO (fixed in 0.4); 0.5 tried (Tim: MSK at rotation 5 sounded better than 7, the 0.6 default).
 
 ## Layout
 

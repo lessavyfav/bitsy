@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8 (2026-12-02)
+
+- Brighter dim text (Tim, every plugin): dim names, values, rotations and the header at 65 % of their bright colour, easy to read outside a dark room. The dots keep their darker off shade so on and off still stand apart.
+
 ## 0.7 (2026-12-02)
 
 - MIX starts at 100 % (Tim): only the echoes, so it's easier to hear what the bits do.
