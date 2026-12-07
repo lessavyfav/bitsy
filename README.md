@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/lessavyfav/bitsy/releases/latest/download/bitsy.knl"><img alt="Download bitsy.knl" src="https://img.shields.io/badge/download-bitsy.knl-FF5B37?style=for-the-badge"></a>
   &nbsp;
-  <a href="https://github.com/lessavyfav/bitsy/releases/latest"><img alt="The manual (PDF) is on the Releases page" src="https://img.shields.io/badge/manual-PDF-698EFF?style=for-the-badge"></a>
+  <a href="https://github.com/lessavyfav/bitsy/releases/latest/download/bitsy-manual.pdf"><img alt="Download the manual (PDF)" src="https://img.shields.io/badge/manual-PDF-698EFF?style=for-the-badge"></a>
 </p>
 
 <br>
@@ -89,7 +89,7 @@ Shift works held, or tap it to keep the Shift row on until you tap it again.
 
 ## More
 
-- **The manual:** the PDF is on the [Releases page](https://github.com/lessavyfav/bitsy/releases/latest), and the same text is in [MANUAL.md](MANUAL.md), with what bit mangling is and where it comes from.
+- **The manual:** download [the PDF](https://github.com/lessavyfav/bitsy/releases/latest/download/bitsy-manual.pdf), and the same text is in [MANUAL.md](MANUAL.md), with what bit mangling is and where it comes from.
 - **Building it, the tests and how it works:** [DEVELOPING.md](DEVELOPING.md).
 
 ## License
