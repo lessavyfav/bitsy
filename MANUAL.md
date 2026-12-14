@@ -142,3 +142,5 @@ None of this was made for sound, until musicians started pointing it at audio. B
 - Bitsy needs hundekraft 3.3.1 or newer.
 - On the master it works on the mono sum, as the OP-1's own mono effects do.
 - A bent read can reach back two delay times, so the longest TIME is about 3 seconds. At very slow tempos the longest synced values stop there.
+- If the OP-1 ever runs short of time for the sound, Bitsy steps aside: the sound passes through dry and the page says TOO SLOW. It tries again as soon as TIME, CLOCK, FEEDBACK or MIX moves. At normal settings this doesn't happen.
+- In a heavy set, when the OP-1 slows its screen down to keep the sound going, OUT's dots move a few times a second instead of every frame. Turns and page changes still show at once.

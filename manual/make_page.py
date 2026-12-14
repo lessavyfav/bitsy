@@ -212,7 +212,9 @@ def page():
     good = """<section class="sheet"><h4 id="good">Good to know</h4><ul class="tight good">
 <li>Bitsy needs hundekraft 3.3.1 or newer.</li>
 <li>On the master it works on the mono sum, as the OP-1's own mono effects do.</li>
-<li>A bent read can reach back two delay times, so the longest TIME is about 3 seconds. At very slow tempos the longest synced values stop there.</li></ul></section>"""
+<li>A bent read can reach back two delay times, so the longest TIME is about 3 seconds. At very slow tempos the longest synced values stop there.</li>
+<li>If the OP-1 ever runs short of time for the sound, Bitsy steps aside: the sound passes through dry and the page says TOO SLOW. It tries again as soon as TIME, CLOCK, FEEDBACK or MIX moves. At normal settings this doesn't happen.</li>
+<li>In a heavy set, when the OP-1 slows its screen down to keep the sound going, OUT&#x27;s dots move a few times a second instead of every frame. Turns and page changes still show at once.</li></ul></section>"""
     body = f"""
 <h3 id="bitsy" class="engine">Bitsy</h3>
 <p class="tagline">A lo-fi delay with its read head wired through logic gates.</p>

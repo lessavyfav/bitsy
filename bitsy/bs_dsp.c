@@ -115,6 +115,19 @@ static inline __attribute__((always_inline)) void run(bs_state *s, const bs_blk 
     s->wet = wet; s->frozen = frozen; s->c = lc; s->a = la;
 }
 
+/* the ring is the pool's big lease, SDRAM behind a data cache that doesn't allocate on a write miss: a store to a line
+ * that isn't cached goes out on its own (~100 cycles), and the delay writes far from where it reads, so every store
+ * missed (up to 64 a block). Reading one word of each 32-byte line the block will write brings the lines in first and
+ * the stores hit (Chop And Punch's touch_frames, Father's fix; 0.9). Reads only: the sound is the same */
+static volatile int32_t touch_sink;
+static void touch_ring(const int16_t *buf, uint32_t w, uint32_t n, uint32_t mask)   /* samples [w, w + n) of the ring */
+{
+    if (!n) return;
+    int32_t a = 0;
+    for (uint32_t k = 0; k < n; k += 16) a += buf[(w + k) & mask];
+    touch_sink = a + buf[(w + n - 1) & mask];
+}
+
 void bs_render(bs_state *s, const bs_params *p, int16_t *x, int n)
 {
     bs_blk b;
@@ -133,6 +146,7 @@ void bs_render(bs_state *s, const bs_params *p, int16_t *x, int n)
     const int32_t mix = p->mix >= 32767 ? 32768 : p->mix;   /* full: the wet alone */
     b.mx = (uint16_t)mix; b.dr = (uint16_t)(32768 - mix);
     const int full = p->clk >= 65536, filled = s->fill >= b.size;   /* the ring full (after 6 s): nothing to check */
+    if (!pin) touch_ring(s->buf, s->w, full ? (uint32_t)n : (s->tick + (uint32_t)n * p->clk) >> 16, s->mask);   /* the writes: a tick each */
     if (pin) { if (full) run(s, &b, x, n, 1, 1, 0); else run(s, &b, x, n, 1, 0, 0); }
     else if (filled) { if (full) run(s, &b, x, n, 0, 1, 1); else run(s, &b, x, n, 0, 0, 1); }
     else { if (full) run(s, &b, x, n, 0, 1, 0); else run(s, &b, x, n, 0, 0, 0); }

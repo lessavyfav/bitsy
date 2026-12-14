@@ -11,7 +11,8 @@ extern int16_t host_sine[8192];
 #define OP1_VOICE_VEL host_vel
 extern int16_t host_vel[8];
 #define op1_node_set_transform(node, m9) ((void)(node), (void)(m9))
-#define op1_raster() ((void *)1)
+void *host_raster(void);                                /* { pixels (host: host_rast_pix), columns, 512, rows } */
+#define op1_raster() host_raster()
 #define op1_raster_line(r, p0, p1, w, c) host_line((r), (p0), (p1), (w), (c))
 #define op1_screen_draw(scr, dt) ((void)(scr), (void)(dt))
 /* the FX words of positions 0..2 (page-1 knobs as 0..32767, as op1_fx_param_q15 / op1_fx_knobs_live give them) */

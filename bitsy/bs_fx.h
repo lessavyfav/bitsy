@@ -31,15 +31,40 @@ typedef struct {
     volatile uint32_t blocks[3];         /* blocks run per position: the screen's clock (stalled: the FX is off) */
     volatile uint32_t drawn[3];          /* blocks[pos] at the screen's last frame of that position */
     volatile uint8_t latch, latch_pos;   /* the Shift latch (screen) */
+    volatile uint8_t ops[3];             /* the Operators Page open: Bitsy's own (0.9), not kennel's shared push flag */
     volatile uint8_t hold[3];            /* the live words are parked, fw is the truth */
     volatile int16_t fw[3][8];
     volatile uint16_t c[3], a[3];        /* the counter and the read address at the last tick (the OUT row) */
     volatile uint16_t pat[3];            /* the pattern render played (an LFO's moves in it) */
     volatile uint8_t frozen[3];
+    volatile uint8_t too_slow[3];        /* (0.9) the guard: the delay passed by, the sound as it came (screen: TOO SLOW) */
+    volatile uint16_t cpu_now[3], cpu_max[3];   /* (the timing build, BS_CPU) thousands of cycles a block: the peak of the
+                                                 * last 256 blocks, the peak since the settings last moved */
+    volatile uint16_t scr_now;           /* (BS_CPU) thousands of cycles a frame for the screen (0.11b: laps, below); 0xFFFF: none clean */
+#ifdef BS_CPU
+    volatile uint32_t audio;             /* (BS_CPU) render calls, any position: an audio block came in */
+    volatile uint16_t scr_lap[4];        /* (BS_CPU, 0.11c) each lap's least of 32, thousands; 0xFFFF: never clean */
+#endif
 } bs_fx;
 extern bs_fx bs_st;
-extern const op1_fx_t FX_bitsy;
+/* the guard (0.9, Chop And Punch's and Woof's): kennel mutes an FX that runs over 193,000 cycles a block for 64 blocks
+ * running, until a restart. 16 blocks running over BS_SLOW and Bitsy steps aside first: the delay isn't run and the
+ * sound passes as it came, until words 5..7 move (a new try) */
+#define BS_SLOW 120000u
+#define BS_SLOW_N 16
+#ifndef BS_FX_SYM
+#define BS_FX_SYM FX_bitsy                /* the timing build is FX_bitsycpu (bitsycpu/) */
+#define BS_SCREEN_SYM SCREEN_bitsy
+#endif
+extern const op1_fx_t BS_FX_SYM;
 
+/* an unsigned value GCC must not see the range of: else it folds "x / 72" back into a signed libgcc call (~190 cycles)
+ * instead of a multiply (Chop And Punch 0.30's lesson 2, Heaven's Gates' div_range) */
+#ifdef __bfin__
+#define BS_U(x) __asm__ ("" : "+d"(x))
+#else
+#define BS_U(x) ((void)0)
+#endif
 static inline int bs_step(int32_t q, int n) { if (q < 0) q = 0; int i = (int)((q * n) >> 15); return i >= n ? n - 1 : i; }
 static inline int16_t bs_step_word(int i, int n) { return (int16_t)((2 * i + 1) * 32768 / (2 * n)); }
 
@@ -53,13 +78,14 @@ static inline void bs_words_of(bs_ops *o, bs_shift *v, const int16_t *w)
     const uint32_t w5 = (uint16_t)w[5] & 0x7FFF, w6 = (uint16_t)w[6] & 0x7FFF, w7 = (uint16_t)w[7] & 0x7FFF;
     uint32_t S = w5 | (w6 & 0x3FF) << 15, T = w6 >> 10 | w7 << 5;
     for (int k = 0; k < 4; k++) {
+        BS_U(S);
         const uint32_t s = S % 72; S /= 72;
         if (s >= 64) { o->op[k] = BS_MSK; o->rot[k] = (uint8_t)(s - 64); }
         else { o->op[k] = (uint8_t)(s >> 4); o->rot[k] = (uint8_t)(s & 15); }
     }
-    v->time = (uint8_t)(T % BS_NTIME); T /= BS_NTIME;
-    v->fb = (uint8_t)(T % BS_NPCT); T /= BS_NPCT;
-    v->clk = (uint8_t)(T % BS_NCLK); T /= BS_NCLK;
+    BS_U(T); v->time = (uint8_t)(T % BS_NTIME); T /= BS_NTIME;
+    BS_U(T); v->fb = (uint8_t)(T % BS_NPCT); T /= BS_NPCT;
+    BS_U(T); v->clk = (uint8_t)(T % BS_NCLK); T /= BS_NCLK;
     v->mix = (uint8_t)(T < BS_NPCT ? T : BS_NPCT - 1);
 }
 static inline void bs_put(int16_t *w, const bs_ops *o, const bs_shift *v)

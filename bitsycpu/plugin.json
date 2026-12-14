@@ -1,0 +1,29 @@
+{
+  "name": "bitsycpu",
+  "kind": "fx",
+  "symbol": "FX_bitsycpu",
+  "sources": [
+    "bitsycpu.c",
+    "bs_dsp.c",
+    "bscpu_screen.c"
+  ],
+  "defaults": [
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "page2_defaults": [
+    11944,
+    28443,
+    25998
+  ],
+  "screen": {
+    "svg": "bitsy.svg",
+    "symbol": "SCREEN_bitsycpu"
+  },
+  "loadable": true,
+  "claims": [],
+  "author": "the Bitsy authors",
+  "version": "0.12"
+}

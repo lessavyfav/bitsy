@@ -86,6 +86,7 @@ Shift works held, or tap it to keep the Shift row on until you tap it again.
 - **The dots:** a row per slot in its knob's colour, each the pattern at its own rotation; OUT, in white, is where the delay reads right now.
 - **CLOCK** is the delay's own sample rate. Turned down it aliases and grains, and TIME stays the same length.
 - **On the master** Bitsy works on the mono sum, as the OP-1's own mono effects do.
+- **TOO SLOW:** if the OP-1 ever runs short of time for the sound, Bitsy passes it through dry until TIME, CLOCK, FEEDBACK or MIX moves. At normal settings this doesn't happen.
 
 ## More
 

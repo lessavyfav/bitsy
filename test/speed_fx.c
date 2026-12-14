@@ -63,7 +63,7 @@ int main(int argc, char **argv)
             FX_bitsy.render(pos, buf, w);
             for (int i = 0; i < 64; i++) mix8((uint16_t)buf[i]);
             mix8(host_meter[pos] | (uint64_t)bs_st.c[pos] << 16 | (uint64_t)bs_st.a[pos] << 32 | (uint64_t)bs_st.pat[pos] << 48);
-            mix8(bs_st.frozen[pos] | bs_st.hold[pos] << 8 | op1_fx_page[pos][3] << 16 | bs_st.latch << 24);
+            mix8(bs_st.frozen[pos] | bs_st.hold[pos] << 8 | bs_st.ops[pos] << 16 | bs_st.latch << 24);
             for (int i = 0; i < 8; i++) mix8((uint16_t)w[i]);
         }
         printf("%d %016llx\n", run, (unsigned long long)h);
